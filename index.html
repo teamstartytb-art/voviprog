@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="VoviProg - Application éducative pour apprendre le Vovinam Viet Vo Dao aux enfants et adultes">
+    <meta name="author" content="Gwenviet">
+    <meta name="theme-color" content="#1e3c72">
+    
+    <!-- Apple Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="VoviProg">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="VoviProg - Vovinam Viet Vo Dao">
+    <meta property="og:description" content="Application éducative pour apprendre le Vovinam">
+    <meta property="og:type" content="website">
+    
+    <title>VoviProg - Vovinam Viet Vo Dao</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="voviprog.css">
+    
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Skip Link pour l'accessibilité -->
+    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    
+    <div class="container" id="main-content">
+        
+        <!-- ==================== ÉCRAN D'AUTHENTIFICATION ==================== -->
+        <div id="authScreen" class="screen active">
+            <div class="header">
+                <div class="logo">
+                    <span class="logo-icon">🥋</span>
+                    VoviProg
+                </div>
+                <div class="subtitle">Apprendre le Vovinam Viet Vo Dao</div>
+                <div class="gwenviet-credit">Créé par Gwenviet</div>
+            </div>
+            
+            <div class="content">
+                <!-- Formulaire de connexion -->
+                <div id="loginForm" class="auth-form">
+                    <h2 class="form-title">Connexion</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" class="form-input" 
+                               placeholder="votre@email.com" autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="loginPassword">Mot de passe</label>
+                        <input type="password" id="loginPassword" class="form-input" 
+                               placeholder="Votre mot de passe" autocomplete="current-password">
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" onclick="login()">
+                        🔐 Se connecter
+                    </button>
+                    
+                    <div class="form-divider">
+                        <span>ou</span>
+                    </div>
+                    
+                    <button class="btn btn-success btn-block" onclick="loginAsGuest()">
+                        👤 Continuer en invité
+                    </button>
+                    
+                    <div class="form-links">
+                        <span class="form-link" onclick="showRegisterForm()">Créer un compte</span>
+                        <span style="margin: 0 10px;">|</span>
+                        <span class="form-link" onclick="showForgotPasswordForm()">Mot de passe oublié ?</span>
+                    </div>
+                </div>
+                
+                <!-- Formulaire d'inscription -->
+                <div id="registerForm" class="auth-form hidden">
+                    <h2 class="form-title">Créer un compte</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerCode">Code d'accès *</label>
+                        <input type="text" id="registerCode" class="form-input" 
+                               placeholder="Ex: ABC1234" maxlength="10" 
+                               style="text-transform: uppercase;">
+                        <div class="form-help">Code fourni par votre instructeur (4,50€)</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerName">Nom complet *</label>
+                        <input type="text" id="registerName" class="form-input" 
+                               placeholder="Prénom Nom" autocomplete="name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerEmail">Email *</label>
+                        <input type="email" id="registerEmail" class="form-input" 
+                               placeholder="votre@email.com" autocomplete="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerPassword">Mot de passe *</label>
+                        <input type="password" id="registerPassword" class="form-input" 
+                               placeholder="Minimum 6 caractères" autocomplete="new-password">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="registerConfirmPassword">Confirmer le mot de passe *</label>
+                        <input type="password" id="registerConfirmPassword" class="form-input" 
+                               placeholder="Répétez le mot de passe" autocomplete="new-password">
+                    </div>
+                    
+                    <button class="btn btn-success btn-block" onclick="register()">
+                        ✅ Créer mon compte
+                    </button>
+                    
+                    <div class="form-links">
+                        <span class="form-link" onclick="showLoginForm()">← Déjà un compte ? Se connecter</span>
+                    </div>
+                </div>
+                
+                <!-- Formulaire mot de passe oublié -->
+                <div id="forgotPasswordForm" class="auth-form hidden">
+                    <h2 class="form-title">Mot de passe oublié</h2>
+                    
+                    <p class="text-muted text-center mb-20">
+                        Entrez votre email pour recevoir un code de réinitialisation.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="forgotEmail">Email</label>
+                        <input type="email" id="forgotEmail" class="form-input" 
+                               placeholder="votre@email.com" autocomplete="email">
+                    </div>
+                    
+                    <button class="btn btn-primary btn-block" onclick="forgotPassword()">
+                        📧 Envoyer le code
+                    </button>
+                    
+                    <div class="form-links">
+                        <span class="form-link" onclick="showLoginForm()">← Retour à la connexion</span>
+                    </div>
+                </div>
+                
+                <!-- Formulaire réinitialisation mot de passe -->
+                <div id="resetPasswordForm" class="auth-form hidden">
+                    <h2 class="form-title">Réinitialiser le mot de passe</h2>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="resetCode">Code reçu par email</label>
+                        <input type="text" id="resetCode" class="form-input" 
+                               placeholder="Entrez le code" style="text-transform: uppercase;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="resetNewPassword">Nouveau mot de passe</label>
+                        <input type="password" id="resetNewPassword" class="form-input" 
+                               placeholder="Minimum 6 caractères">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="resetConfirmPassword">Confirmer le mot de passe</label>
+                        <input type="password" id="resetConfirmPassword" class="form-input" 
+                               placeholder="Répétez le mot de passe">
+                    </div>
+                    
+                    <button class="btn btn-success btn-block" onclick="resetPassword()">
+                        ✅ Réinitialiser
+                    </button>
+                    
+                    <div class="form-links">
+                        <span class="form-link" onclick="showLoginForm()">← Retour à la connexion</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer auth -->
+            <div class="auth-footer">
+                <p class="text-muted text-small text-center">
+                    © 2025 Gwenviet - VoviProg v1.0.0
+                </p>
+                <p class="text-muted text-small text-center">
+                    Contact: <a href="mailto:gwenviet33@gmail.com">gwenviet33@gmail.com</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- ==================== ÉCRAN PRINCIPAL - LISTE DES CEINTURES ==================== -->
+        <div id="mainScreen" class="screen">
+            <div class="header">
+                <div class="logo">
+                    <span class="logo-icon">🥋</span>
+                    VoviProg
+                </div>
+                <div class="subtitle">Programme Vovinam Viet Vo Dao</div>
+            </div>
+            
+            <div class="nav-bar">
+                <div class="nav-buttons">
+                    <button class="btn btn-primary" onclick="goHome()">
+                        🏠 Accueil
+                    </button>
+                    <button class="btn btn-info" onclick="showProfile()">
+                        👤 Profil
+                    </button>
+                    <button class="btn btn-warning" onclick="showBadges()">
+                        🏆 Badges
+                    </button>
+                </div>
+                <div class="nav-user-info">
+                    <div class="user-avatar" id="navUserAvatar">?</div>
+                    <button class="btn btn-secondary btn-small" onclick="logout()">
+                        Déconnexion
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <h2 style="margin-bottom: 20px; color: #1e3c72;">
+                    📚 Programme des ceintures
+                </h2>
+                
+                <!-- Statistiques utilisateur -->
+                <div id="userStats"></div>
+                
+                <!-- Liste des ceintures -->
+                <div id="gradesList">
+                    <!-- Généré dynamiquement par JavaScript -->
+                    <div class="loading-text">Chargement du programme...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== ÉCRAN DE DÉTAIL D'UNE CEINTURE ==================== -->
+        <div id="gradeScreen" class="screen">
+            <div class="header">
+                <div class="logo" id="gradeTitle">Ceinture</div>
+                <div class="subtitle" id="gradeSubtitle">Niveau</div>
+            </div>
+            
+            <div class="nav-bar">
+                <div class="nav-buttons">
+                    <button class="btn btn-primary" onclick="goHome()">
+                        🏠 Accueil
+                    </button>
+                    <button class="btn btn-secondary" onclick="goBack()">
+                        ← Retour
+                    </button>
+                </div>
+                <div class="nav-user-info">
+                    <button class="btn btn-info btn-small" onclick="showProfile()">
+                        👤 Profil
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <!-- Fil d'Ariane -->
+                <div class="breadcrumb">
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-link" onclick="goHome()">Accueil</span>
+                        <span class="breadcrumb-separator">›</span>
+                    </div>
+                    <div class="breadcrumb-item">
+                        <span class="breadcrumb-current" id="breadcrumbGrade">Ceinture</span>
+                    </div>
+                </div>
+                
+                <!-- Progression de la ceinture -->
+                <div id="gradeProgress" class="grade-progress-header">
+                    <!-- Généré dynamiquement -->
+                </div>
+                
+                <!-- Liste des modules et techniques -->
+                <div id="modulesList">
+                    <!-- Généré dynamiquement par JavaScript -->
+                    <div class="loading-text">Chargement des modules...</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ==================== ÉCRAN D'ADMINISTRATION ==================== -->
+        <div id="adminScreen" class="screen">
+            <div class="header">
+                <div class="logo">
+                    <span class="logo-icon">⚙️</span>
+                    Administration VoviProg
+                </div>
+                <div class="subtitle">Panneau de contrôle</div>
+            </div>
+            
+            <div class="nav-bar">
+                <div class="nav-buttons">
+                    <button class="btn btn-primary" onclick="goHome()">
+                        📊 Tableau de bord
+                    </button>
+                </div>
+                <div class="nav-user-info">
+                    <span class="admin-badge">Admin</span>
+                    <button class="btn btn-secondary btn-small" onclick="logout()">
+                        Déconnexion
+                    </button>
+                </div>
+            </div>
+            
+            <div class="content">
+                <!-- Statistiques admin -->
+                <div id="adminStats">
+                    <!-- Généré dynamiquement -->
+                </div>
+                
+                <!-- Onglets admin -->
+                <div class="admin-tabs">
+                    <button class="admin-tab active" onclick="AdminManager.showTab('users')">
+                        👥 Utilisateurs
+                    </button>
+                    <button class="admin-tab" onclick="AdminManager.showTab('codes')">
+                        🔑 Codes d'accès
+                    </button>
+                    <button class="admin-tab" onclick="AdminManager.showTab('program')">
+                        📚 Programme
+                    </button>
+                    <button class="admin-tab" onclick="AdminManager.showTab('settings')">
+                        ⚙️ Paramètres
+                    </button>
+                </div>
+                
+                <!-- Contenu des onglets -->
+                <div id="admin-users" class="admin-content active">
+                    <h3 style="margin-bottom: 15px;">👥 Gestion des utilisateurs</h3>
+                    <div id="usersList">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+                
+                <div id="admin-codes" class="admin-content">
+                    <h3 style="margin-bottom: 15px;">🔑 Gestion des codes d'accès</h3>
+                    <div id="codesList">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+                
+                <div id="admin-program" class="admin-content">
+                    <h3 style="margin-bottom: 15px;">📚 Gestion du programme</h3>
+                    <div id="programAdmin">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+                
+                <div id="admin-settings" class="admin-content">
+                    <h3 style="margin-bottom: 15px;">⚙️ Paramètres</h3>
+                    <div id="settingsAdmin">
+                        <!-- Généré dynamiquement -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+    
+    <!-- ==================== MODAL GLOBAL ==================== -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Titre</h3>
+                <button class="modal-close" onclick="closeModal()" aria-label="Fermer">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenu dynamique -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== LOADING OVERLAY ==================== -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <div class="loading-text" id="loadingText">Chargement...</div>
+    </div>
+    
+    <!-- ==================== CONTAINER NOTIFICATIONS ==================== -->
+    <div id="notificationContainer"></div>
+    
+    <!-- ==================== FIREBASE SDK ==================== -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <!-- ==================== SCRIPT PRINCIPAL ==================== -->
+    <script src="voviprog.js"></script>
+    
+    <!-- ==================== SCRIPTS INLINE ==================== -->
+    <script>
+        // Gestion du raccourci clavier Escape pour fermer les modals
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+            
+            // Enter pour soumettre les formulaires
+            if (e.key === 'Enter') {
+                const activeForm = document.querySelector('.auth-form:not(.hidden)');
+                if (activeForm) {
+                    if (activeForm.id === 'loginForm') {
+                        login();
+                    } else if (activeForm.id === 'registerForm') {
+                        register();
+                    } else if (activeForm.id === 'forgotPasswordForm') {
+                        forgotPassword();
+                    }
+                }
+            }
+        });
+        
+        // Empêcher le zoom sur double-tap (mobile)
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function(e) {
+            const now = Date.now();
+            if (now - lastTouchEnd <= 300) {
+                e.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+        
+        // Gestion de la connexion réseau
+        window.addEventListener('online', function() {
+            if (typeof showNotification === 'function') {
+                showNotification('Connexion rétablie', 'success');
+            }
+        });
+        
+        window.addEventListener('offline', function() {
+            if (typeof showNotification === 'function') {
+                showNotification('Mode hors-ligne', 'warning');
+            }
+        });
+        
+        // Console info
+        console.log('%c🥋 VoviProg', 'color: #1e3c72; font-size: 24px; font-weight: bold;');
+        console.log('%cCréé par Gwenviet', 'color: #dc143c; font-size: 14px;');
+        console.log('%cVovinam Viet Vo Dao - Application éducative', 'color: #666; font-size: 12px;');
+    </script>
+    
+    <!-- ==================== STYLES INLINE CRITIQUES ==================== -->
+    <style>
+        /* Styles critiques pour éviter le FOUC */
+        body {
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+        
+        body.loading {
+            opacity: 0;
+        }
+        
+        /* Loading initial */
+        .screen {
+            will-change: transform, opacity;
+        }
+        
+        /* Amélioration du scroll sur iOS */
+        .content {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Auth footer */
+        .auth-footer {
+            padding: 20px;
+            margin-top: auto;
+        }
+        
+        .auth-footer a {
+            color: #1e3c72;
+            text-decoration: none;
+        }
+        
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Admin badge */
+        .admin-badge {
+            background: linear-gradient(45deg, #dc143c, #ff4757);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Teacher badge */
+        .user-badge.teacher {
+            background: #5f27cd;
+            color: white;
+        }
+        
+        /* Profile type tag */
+        .profile-type-tag {
+            display: inline-block;
+            background: #e9ecef;
+            color: #333;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+        
+        /* Grade progress header */
+        .grade-progress-header {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .grade-progress-header h3 {
+            margin: 0 0 10px 0;
+            color: #1e3c72;
+        }
+        
+        .grade-progress-header .progress-bar {
+            height: 12px;
+            margin: 10px auto;
+            max-width: 400px;
+        }
+        
+        /* Corrections pour les anciens navigateurs */
+        @supports not (display: grid) {
+            .grade-grid,
+            .technique-grid,
+            .stats-grid {
+                display: flex;
+                flex-wrap: wrap;
+            }
+            
+            .grade-card,
+            .stat-card {
+                flex: 1 1 280px;
+                margin: 10px;
+            }
+        }
+        
+        /* Mode d'impression */
+        @media print {
+            .container {
+                padding: 0;
+            }
+            
+            .header {
+                background: none !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+            }
+            
+            .btn,
+            .nav-bar,
+            #modal,
+            #loadingOverlay {
+                display: none !important;
+            }
+        }
+        
+        /* Animations réduites */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+    
+    <!-- ==================== DONNÉES STRUCTURÉES SEO ==================== -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "VoviProg",
+        "description": "Application éducative pour apprendre le Vovinam Viet Vo Dao aux enfants de 4 à 14 ans et aux adultes",
+        "url": "https://voviprog.app",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any",
+        "author": {
+            "@type": "Organization",
+            "name": "Gwenviet"
+        },
+        "offers": {
+            "@type": "Offer",
+            "price": "4.50",
+            "priceCurrency": "EUR"
+        },
+        "audience": {
+            "@type": "EducationalAudience",
+            "educationalRole": "student"
+        }
+    }
+    </script>
+    
+    <!-- ==================== FALLBACK NOSCRIPT ==================== -->
+    <noscript>
+        <style>
+            body {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                min-height: 100vh;
+                padding: 20px;
+                background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            }
+            
+            .noscript-message {
+                background: white;
+                padding: 40px;
+                border-radius: 15px;
+                text-align: center;
+                max-width: 400px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            }
+            
+            .noscript-icon {
+                font-size: 64px;
+                margin-bottom: 20px;
+            }
+            
+            .noscript-title {
+                font-size: 24px;
+                color: #1e3c72;
+                margin-bottom: 15px;
+            }
+            
+            .noscript-text {
+                color: #666;
+                line-height: 1.6;
+            }
+            
+            .container {
+                display: none;
+            }
+        </style>
+        <div class="noscript-message">
+            <div class="noscript-icon">⚠️</div>
+            <h2 class="noscript-title">JavaScript requis</h2>
+            <p class="noscript-text">
+                VoviProg nécessite JavaScript pour fonctionner correctement.
+                Veuillez activer JavaScript dans les paramètres de votre navigateur
+                puis rechargez cette page.
+            </p>
+        </div>
+    </noscript>
+</div> <!-- container -->
+
+<!-- Inclusion du JavaScript principal -->
+<script src="voviprog.js"></script>
+    
+</body>
+</html>
